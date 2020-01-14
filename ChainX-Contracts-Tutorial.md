@@ -25,15 +25,15 @@
 
 ### ChainX Binary
 
-请前往 [chainx-org/ChainX](https://github.com/chainx-org/ChainX) 下载 v1.0.7 的最新版本 [ChainX v1.0.7-beta.1](https://github.com/chainx-org/ChainX/releases/tag/v1.0.7-beta.1).
+Please go to [chainx-org/ChainX](https://github.com/chainx-org/ChainX) to download the latest version of [ChainX v1.0.7-beta.1](https://github.com/chainx-org/ChainX/releases/tag/v1.0.7-beta.1).
 
 ### Rust Environment for ink!
 
-安装 Rust 环境， 详情请参考 [rust-lang.org/tools/install](https://www.rust-lang.org/tools/install).
+Install Rust environment， please refer to [rust-lang.org/tools/install](https://www.rust-lang.org/tools/install) for details.
 
 ### ink! CLI
 
-安装好 Rust 环境后， 安装方便构建合约项目的命令行工具 `cargo-contract`. 注意，请安装 [chainx-org/cargo-contract ink2.0 branch](https://github.com/chainx-org/cargo-contract/tree/ink2.0), 而不是安装 `paritytech/cargo-contract`。
+After the Rust environment is installed， install the command-line tool `cargo-contract` that facilitates the construction of contract projects. Note that please install [chainx-org/cargo-contract ink2.0 branch](https://github.com/chainx-org/cargo-contract/tree/ink2.0), instead of `paritytech/cargo-contract`.
 
 ```bash
 $ cargo install --git https://github.com/chainx-org/cargo-contract --branch ink2.0 cargo-contract --force
