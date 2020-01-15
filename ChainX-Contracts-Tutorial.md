@@ -41,86 +41,81 @@ $ cargo install --git https://github.com/chainx-org/cargo-contract --branch ink2
 
 ## Creating an ChainX ink! Project
 
-在基本用法上， `chainx-org/cargo-contract` 与 `paritytech/cargo-contract` 一致，区别在于 `chainx-org/cargo-contract` 使用了定制的 [`chainx-org/ink` branch ink2.0](https://github.com/chainx-org/ink/tree/ink2.0), 而非 `paritytech/ink`。
+`chainx-org/cargo-contract` consists in `paritytech/cargo-contract`: the difference is that  `chainx-org/cargo-contract` uses custom `chainx-org/ink` ([ink2.0 branch](https://github.com/chainx-org/ink/tree/ink2.0)), instead of `paritytech/ink`.
 
-创建一个 flipper 的示例项目:
+Create a _flipper_ sample project:
 
 ```bash
 $ cargo-contract contract new flipper
 ```
 
-运行测试：
+Run the test:
 
 ```bash
 $ cd flipper
 $ cargo +nightly test
 ```
 
-编译 WASM 合约文件：
+Compile the WASM contract file:
 
 ```bash
 $ cargo-contract contract build
 ```
 
-生成合约 metadata，也就是合约 ABI:
+Generate contract metadata，which is the contract ABI:
 
 ```bash
 $ cargo-contract contract generate-metadata
 ```
 
-在 `target/` 目录下面会生成一个 `metadata.json` 文件，其中包含了与合约交互的必要信息。
+A `metadata.json` file is generated in the `target` directory, which contains the necessary information to interact with the contract.
 
 ## Running a ChainX Node
 
-启动单节点模式：
+Start a single node:
 
 ```bash
-$ ./chainx --dev --default-log -d <指定数据目录> --log=runtime=debug --no-telemetry --block-construction-execution=native --other-execution=native
+$ ./chainx --dev --default-log -d <specified_data_directory> --log=runtime=debug --no-telemetry --block-construction-execution=native --other-execution=native
 ```
 
-关于本地启动节点的更多内容，可以阅读 wiki [ChainX-Dev](https://github.com/chainx-org/ChainX/wiki/ChainX-Dev), 一般来说调试合约使用单节点模式即可。
+For more information about to start a local node, you can read the [ChainX-Dev](https://github.com/chainx-org/ChainX/wiki/ChainX-Dev) wiki. Generally, a single node is sufficient for debugging contracts purpose.
 
 ## Deploying Your Contract
 
-### 安装插件
+### Install the plugin
 
-点击 [Chainx Extension](https://chrome.google.com/webstore/detail/chainx-extension/dffjlgnecfafjfmkknpipapcbgajflge) 安装插件。
+Click [Chainx Extension](https://chrome.google.com/webstore/detail/chainx-extension/dffjlgnecfafjfmkknpipapcbgajflge) to install the plugin.
 
-> 如果因为网络无法安装插件，可以在我们的[插件发布仓库](https://github.com/chainx-org/chainx-extension-release)下载插件压缩包，并通过 Chrome 的 Load unpacked 来加载插件。
+> If the plugin cannot be installed because of the network, you can download the plugin compressed package in our [plugin distribution repository](https://github.com/chainx-org/chainx-extension-release) and load it in Chrome browser (please see at readme file on this repository).
 
-安装完成之后
+After the installation is complete:
 
-1. 将网络切换至测试网
+1. Switch network to test network
 
-   1.	ChainX当前对于测试网默认提供了`wss://testnet.w1.org.cn/ws` 的节点配置
-   2.	如使用`ChainX Dev`模式或者在本地跑了测试网的同步节点，可以添加localhost：`ws://localhost:<websocket的端口>`
+   1.	ChainX currently provides `wss://testnet.w1.org.cn/ws` as default node configuration
+   2.	If you are using `ChainX Dev Mode`, you have to add localhost:`ws://localhost:<websocket>`
 
-2. 新建或者导入账户
-
-   流程如下：
+2. Create or import account
 
    <img src="images/contract-frontend/image-20191114175210101.png" alt="image-20191114175210101" style="zoom:50%;" />
 
-3.	在导入钱包界面若选择”导入钱包“，在助记词页面右上角有直接导入私钥的选项。
+3. If you select "Import Wallet", there is an option to directly import the private key in the upper right corner of the mnemonic page.
 
-2. 在浏览器插件中将网络切换到测试网, 合约功能目前只在测试网开启。
+### Deployment and debug
 
+The whole process is mainly divided into 3 steps:
 
-### 开始部署并调试
+1. Uploading of the contract on chain (Upload WASM file)
+2. Instantiate of the contract (or deploy)
+3. Call contract functions
 
-整个过程主要分为 3 个步骤：
+All steps can be performed by UI (https://dapps.chainx.org.cn/), or by JS-SDK script.
 
-1. 上传合约(Upload WASM).
-2. 实例化合约, 或者叫部署合约(Deploy)
-3. 调用合约
-
-所有步骤可以通过 https://dapps.chainx.org.cn/ 操作，也可以通过 JS-SDK 进行脚本调用。
-
-#### 1. 上传合约
+#### Uploading of the contract on chain
 
 ##### UI
 
-1. 打开 [Chainx Wallet](https://dapps.chainx.org.cn/)，并切换到『上传合约』页面：
+1. Open [Chainx Wallet](https://dapps.chainx.org.cn/) and switch to "Contract" page and "Contract Code" tab:
 
 <img src="images/contract-frontend/image-20191114150242636.png" alt="image-20191114150242636" style="zoom: 25%;" />
 
