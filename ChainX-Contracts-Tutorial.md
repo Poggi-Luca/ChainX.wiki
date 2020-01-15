@@ -105,13 +105,13 @@ After the installation is complete:
 
 The whole process is mainly divided into 3 steps:
 
-1. Uploading of the contract on chain (Upload WASM file)
+1. Upload of the contract on chain (Upload WASM file)
 2. Instantiate of the contract (or deploy)
 3. Call contract functions
 
 All steps can be performed by UI (https://dapps.chainx.org.cn/), or by JS-SDK script.
 
-#### Uploading of the contract on chain
+#### 1. Upload of the contract on chain
 
 ##### UI
 
@@ -119,23 +119,23 @@ All steps can be performed by UI (https://dapps.chainx.org.cn/), or by JS-SDK sc
 
 <img src="images/contract-frontend/image-20191114150242636.png" alt="image-20191114150242636" style="zoom: 25%;" />
 
-2. 确保你合约目录的 `target` 目录存在编译好的 `wasm` 文件和 `json` 文件：
+2. Make sure that the compiled `wasm` file and `json` file exist in the `target` directory of your contract directory:
 
 <img src="images/contract-frontend/WechatIMG567.png" alt="image-20191114120447447" style="zoom:25%;" />
 
-3. 点击 UPLOAD WASM，并在表单中上传和填写相应的参数：
+3. Click on "Upload WASM"，and fill in the corrisponding fields in the form:
 
 <img src="images/contract-frontend/image-20191114150517915.png" alt="image-20191114150517915" style="zoom:25%;" />
 
-4. 点击 CONFIRM 之后，会调起插件对该上传交易进行签名，请输入账户密码并确认签名
+4. After clicking on "Confirm", the plugin will be called to sign the transaction. Please enter the account password and confirm the signature
 
-5. 合约成功部署后显示如下（包含该合约所有的方法）：
+5. After the contract is successfully uploaded on chain, it is displayed as follow (including all methods of the contract):
 
 <img src="images/contract-frontend/image-20191114151322439.png" alt="image-20191114151322439" style="zoom:25%;" />
 
 ##### JS-SDK
 
-使用 js SDK 上传合约：
+Upload contract using JS-SDK:
 
 ``` javascript
 const { compactAddLength } = require('@chainx/util');
@@ -148,44 +148,43 @@ let codeHash;
 ex.signAndSend(Test, (error, result) => {
   console.log(error, result);
   if (result && result.result === 'ExtrinsicSuccess') {
-    // 获取 codeHash
+    // Obtain codeHash
     codeHash = result.events.find(e => e.method === 'CodeStored').event.data;
   }
 });
 ```
+If the upload fails, the possible reasons are:
 
-如果出现上传失败, 可能存在的原因有：
+1. The codehash already exists, please copy the hinted codehash and upload the contract via "Add an existing code hash" function
+2. Insufficient account balance, please ensure that there are enough PCX in the account used to upload contract
+3. "Maximum gas allowed" is not enough, try increasing it and try again
 
-1. codehash 已存在，请复制提示的 codehash，并通过『Add existing code hash』上传合约代码
-2. 账户余额不足，请保证上传帐号有足够多的 PCX
-3. gasLimit 不够，请尝试提高 gasLimit 并重试
+#### 2. Instantiate of the contract
 
-#### 2. 实例化合约（部署合约）
-
-上一步的上传合约，只是简单的将合约代码存储在链上，还没有任何可以操作和调用的功能，所以接下来我们需要将这份合约进行实例化。
+In the previous step about uploading of the contract, we simply stored the contract code on the chain and did not have any functions that can be called, so we need to instantiate this contract.
 
 ##### UI
 
-1. 点击 Deploy 并填写实例化必要的参数：
+1. Click "Deploy" and fill in the necessary fields for instantiation:
 
 <img src="images/contract-frontend/image-20191114152810561.png" alt="image-20191114152810561" style="zoom:25%;" />
 
-调起插件之后，输入密码并确认签名即可实例化合约。
+After calling up the plugin, enter the password account and confirm the signature to instantiate the contract.
 
-2. 合约部署成功之后，页面会自动跳转到『合约』页面，该页面如下图所示：
+2. After the contract is successfully deployed, the UI will automatically jump to the "Contract" tab, as shown in the following figure:
 
 <img src="images/contract-frontend/image-20191114154411579.png" alt="image-20191114154411579" style="zoom:25%;" />
 
-3. 若链上已经存在这个合约，可点击`ADD EXISTING CONTRACT`按钮，添加一个已经存在的合约。请注意在添加这个合约实例的时候需要同时提供这个合约的`abi.json`，若提供错误的abi，在调用时会造成selector错误，无法调用对应函数。
+3. If the contract is already deployed, click the "Add existing contract" button to add an existing contract. Please note that when adding an existing contract, you need to provide the contract's `abi.json`. If you provide the wrong abi, it will cause a selector error when calling, and the corresponding function cannot be called.
 
 ##### JS-SDK
 
-使用 js SDK 实例化合约：
+Instantiate the contract using JS-SDK:
 
 ``` javascript
-// 合约 abi
+// contract abi
 const erc20 = require('./erc20');
-// 解析 abi
+// parse abi
 const Abi = require('@chainx/api-contract');
 
 const abi = new Abi(erc20);
@@ -194,34 +193,32 @@ const extrinsic = chainx.api.tx.xContracts.instantiate(
   1000,
   100000000,
   '0x5e71dc66c1527bf4047942c5ada9c5c59941bff8eb8b2d1a6d849306bfd52e93',
-  abi.constructors[0](...), // 合约的构造函数
+  abi.constructors[0](...), // contract constructor
 );
 
 let contractAddress
 
 ex.signAndSend(Test, (error, result) => {
   if (result && result.result === 'ExtrinsicSuccess') {
-    // 获取 contractAddress
+    // get contractAddress
     contractAddress = result.events.find(e => e.method === 'Instantiated').event.data[1];
   }
 });
 ```
 
-#### 3. 调用合约方法
+#### 3. Call contract functions
 
 ##### UI
 
 <img src="images/contract-frontend/image-20191114155829408.png" alt="image-20191114155829408" style="zoom:25%;" />
 
-方法执行成功后会在下方的结果区域显示相应的返回数据：
+After the function is successfully executed, the corresponding returned data is displayed in the result area:
 
 <img src="images/contract-frontend/image-20191114160022577.png" alt="image-20191114160022577" style="zoom:25%;" />
 
-`total_supply` 与我们初始化合约的时候一致。至此我们的合约上传部署调用就完成了。
-
 ##### JS-SDK
 
-使用 js SDK 调用合约方法：
+Call contract functions using JS-SDK:
 
 ``` javascript
 const abi = new Abi(erc20);
@@ -230,7 +227,7 @@ const ex = chainx.api.tx.xContracts.call(
   '5GE7vwvDmKCCPrVLc9XZJAiAspM9LhQWbQjPvZ3QxzBUbhT7', // contract address
   0, // value
   10000000, // gas
-  // 调用的函数
+  // called function
   abi.messages.transfer('5FvHGYk44FHZXznrhoskVyr2zGPYn5CpUXphRKM8eGRJZMtX', 10)
 );
 
