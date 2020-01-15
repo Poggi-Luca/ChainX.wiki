@@ -21,6 +21,8 @@
 
 <!-- /TOC -->
 
+<img width="350" alt="image-20191114151019208" src="https://user-images.githubusercontent.com/59626126/72475137-97fc7100-37ea-11ea-9adc-63a780a49a99.png">
+
 ## Setup
 
 ### ChainX Binary
