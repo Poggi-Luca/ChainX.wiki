@@ -97,7 +97,7 @@ After the installation is complete:
 
 2. Create or import account
 
-   <img src="images/contract-frontend/image-20191114175210101.png" alt="image-20191114175210101" style="zoom:50%;" />
+![image-20191114175210101_MOD](https://user-images.githubusercontent.com/59626126/72667477-84385100-3a1c-11ea-99c8-641bdd1f9c88.png)
 
 3. If you select "Import Wallet", there is an option to directly import the private key in the upper right corner of the mnemonic page.
 
@@ -117,7 +117,7 @@ All steps can be performed by UI (https://dapps.chainx.org.cn/), or by JS-SDK sc
 
 1. Open [Chainx Wallet](https://dapps.chainx.org.cn/) and switch to "Contract" page and "Contract Code" tab:
 
-<img src="images/contract-frontend/image-20191114150242636.png" alt="image-20191114150242636" style="zoom: 25%;" />
+![Schermata del 2020-01-18 15-56-47](https://user-images.githubusercontent.com/59626126/72667510-bb0e6700-3a1c-11ea-8011-8d3aeff71557.png)
 
 2. Make sure that the compiled `wasm` file and `json` file exist in the `target` directory of your contract directory:
 
@@ -125,13 +125,13 @@ All steps can be performed by UI (https://dapps.chainx.org.cn/), or by JS-SDK sc
 
 3. Click on "Upload WASM"，and fill in the corrisponding fields in the form:
 
-<img src="images/contract-frontend/image-20191114150517915.png" alt="image-20191114150517915" style="zoom:25%;" />
+![Schermata del 2020-01-18 16-01-55](https://user-images.githubusercontent.com/59626126/72667519-d0839100-3a1c-11ea-9516-918c91d133bc.png)
 
 4. After clicking on "Confirm", the plugin will be called to sign the transaction. Please enter the account password and confirm the signature
 
 5. After the contract is successfully uploaded on chain, it is displayed as follow (including all methods of the contract):
 
-<img src="images/contract-frontend/image-20191114151322439.png" alt="image-20191114151322439" style="zoom:25%;" />
+![Schermata del 2020-01-18 16-02-53](https://user-images.githubusercontent.com/59626126/72667527-e1cc9d80-3a1c-11ea-8f0d-9611c58d4ee8.png)
 
 ##### JS-SDK
 
@@ -167,13 +167,13 @@ In the previous step about uploading of the contract, we simply stored the contr
 
 1. Click "Deploy" and fill in the necessary fields for instantiation:
 
-<img src="images/contract-frontend/image-20191114152810561.png" alt="image-20191114152810561" style="zoom:25%;" />
+![Schermata del 2020-01-18 16-04-53](https://user-images.githubusercontent.com/59626126/72667542-fd37a880-3a1c-11ea-956e-e52929674ec4.png)
 
 After calling up the plugin, enter the password account and confirm the signature to instantiate the contract.
 
 2. After the contract is successfully deployed, the UI will automatically jump to the "Contract" tab, as shown in the following figure:
 
-<img src="images/contract-frontend/image-20191114154411579.png" alt="image-20191114154411579" style="zoom:25%;" />
+![Schermata del 2020-01-18 16-05-53](https://user-images.githubusercontent.com/59626126/72667551-12143c00-3a1d-11ea-8c43-0cbec054b8d5.png)
 
 3. If the contract is already deployed, click the "Add existing contract" button to add an existing contract. Please note that when adding an existing contract, you need to provide the contract's `abi.json`. If you provide the wrong abi, it will cause a selector error when calling, and the corresponding function cannot be called.
 
@@ -210,11 +210,19 @@ ex.signAndSend(Test, (error, result) => {
 
 ##### UI
 
-<img src="images/contract-frontend/image-20191114155829408.png" alt="image-20191114155829408" style="zoom:25%;" />
+![Schermata del 2020-01-18 16-06-58](https://user-images.githubusercontent.com/59626126/72667559-2b1ced00-3a1d-11ea-8857-3be03f97a90a.png)
 
 After the function is successfully executed, the corresponding returned data is displayed in the result area:
 
-<img src="images/contract-frontend/image-20191114160022577.png" alt="image-20191114160022577" style="zoom:25%;" />
+![Schermata del 2020-01-18 16-07-17](https://user-images.githubusercontent.com/59626126/72667569-4d166f80-3a1d-11ea-84c2-295c63ee6a4f.png)
+
+![Schermata del 2020-01-18 16-07-46](https://user-images.githubusercontent.com/59626126/72667570-50116000-3a1d-11ea-9cb0-7d441e58a315.png)
+
+![Schermata del 2020-01-18 16-08-15](https://user-images.githubusercontent.com/59626126/72667571-53a4e700-3a1d-11ea-8527-5f0a5020f4db.png)
+
+![Schermata del 2020-01-18 16-08-36](https://user-images.githubusercontent.com/59626126/72667573-57d10480-3a1d-11ea-9168-bd589a16bdeb.png)
+
+![Schermata del 2020-01-18 16-08-52](https://user-images.githubusercontent.com/59626126/72667574-5a335e80-3a1d-11ea-88db-d8cca0a856df.png)
 
 ##### JS-SDK
 
