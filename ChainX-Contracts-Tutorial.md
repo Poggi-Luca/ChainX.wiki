@@ -41,7 +41,7 @@ $ cargo install --git https://github.com/chainx-org/cargo-contract --branch ink2
 
 ## Creating an ChainX ink! Project
 
-`chainx-org/cargo-contract` consists in `paritytech/cargo-contract`: the difference is that  `chainx-org/cargo-contract` uses custom `chainx-org/ink` ([ink2.0 branch](https://github.com/chainx-org/ink/tree/ink2.0)), instead of `paritytech/ink`.
+`chainx-org/cargo-contract` consists in `paritytech/cargo-contract`: the difference is that `chainx-org/cargo-contract` uses custom `chainx-org/ink` ([ink2.0 branch](https://github.com/chainx-org/ink/tree/ink2.0)), instead of `paritytech/ink`.
 
 Create a _flipper_ sample project:
 
