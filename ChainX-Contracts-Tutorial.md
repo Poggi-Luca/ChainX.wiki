@@ -33,7 +33,7 @@ Install Rust environment, please refer to [rust-lang.org/tools/install](https://
 
 ### ink! CLI
 
-After the Rust environment is installed， install the command-line tool `cargo-contract` that facilitates the construction of contract projects. Note that please install [chainx-org/cargo-contract ink2.0 branch](https://github.com/chainx-org/cargo-contract/tree/ink2.0), instead of `paritytech/cargo-contract`.
+After the Rust environment is installed, install the command-line tool `cargo-contract` that facilitates the construction of contract projects. Note that please install [chainx-org/cargo-contract ink2.0 branch](https://github.com/chainx-org/cargo-contract/tree/ink2.0), instead of `paritytech/cargo-contract`.
 
 ```bash
 $ cargo install --git https://github.com/chainx-org/cargo-contract --branch ink2.0 cargo-contract --force
