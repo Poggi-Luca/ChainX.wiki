@@ -29,7 +29,7 @@ Please go to [chainx-org/ChainX](https://github.com/chainx-org/ChainX) to downlo
 
 ### Rust Environment for ink!
 
-Install Rust environment， please refer to [rust-lang.org/tools/install](https://www.rust-lang.org/tools/install) for details.
+Install Rust environment, please refer to [rust-lang.org/tools/install](https://www.rust-lang.org/tools/install) for details.
 
 ### ink! CLI
 
